@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 5 - Accesibilidad Digital Universitaria</title>
+    <style>
+        /* =========================================
+           ESTILOS BASE Y RESET (Mobile First)
+           ========================================= */
+        :root {
+            /* Paleta de colores científica definida por el usuario */
+            --color-primario: #1B3A4B; /* Azul petróleo oscuro */
+            --color-secundario: #4A90E2; /* Azul cobalto brillante */
+            --color-terciario: #F0F4F8; /* Gris azulado claro */
+            --color-blanco: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-terciario);
+            color: var(--color-primario);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .infografia-contenedor {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+        }
+
+        /* Cabecera */
+        .infografia-cabecera {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .infografia-cabecera h1 {
+            font-size: 1.8rem;
+            color: var(--color-primario);
+            margin-bottom: 0.5rem;
+        }
+
+        .infografia-cabecera p {
+            font-size: 1rem;
+            color: #546E7A;
+        }
+
+        /* =========================================
+           ESTRUCTURA DE LA LISTA (Dos columnas)
+           ========================================= */
+        .lista-interactiva {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* Espaciado generoso para ritmo visual */
+        }
+
+        .lista-item {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            background-color: var(--color-blanco);
+            padding: 1.5rem; /* Área táctil amplia para móviles */
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(27, 58, 75, 0.05);
+            /* Transición base solicitada en las restricciones */
+            transition: all 0.4s ease-in-out;
+            cursor: default;
+        }
+
+        .lista-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(27, 58, 75, 0.15);
+        }
+
+        /* =========================================
+           EFECTO #18: DESPLAZAMIENTO DEL ICONO
+           (Semicírculo que rota para completarse)
+           ========================================= */
+        .icono-contenedor {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1.5rem;
+            border-radius: 50%;
+            overflow: hidden; /* Oculta el semicírculo que gira fuera del círculo principal */
+        }
+
+        /* Semicírculo izquierdo (Siempre visible) */
+        .icono-contenedor::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-secundario);
+            border-radius: 100% 0 0 100%; /* Curva solo a la izquierda */
+            z-index: 1;
+        }
+
+        /* 
+           Semicírculo derecho (Se oculta rotando y aparece en hover)
+           
+           ⚙️ INSTRUCCIÓN DIDÁCTICA: Para ajustar la VELOCIDAD de la rotación 
+           del semicírculo, modifica el valor de "transition" en este bloque 
+           ::after (ej. 0.6s para más lento, 0.2s para más rápido).
+        */
+        .icono-contenedor::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-secundario);
+            border-radius: 0 100% 100% 0; /* Curva solo a la derecha */
+            transform-origin: right center; /* Punto de anclaje en el medio */
+            transform: rotate(-180deg); /* Lo gira hacia afuera para ocultarlo */
+            z-index: 1;
+            transition: transform 0.4s ease-in-out; /* <-- AQUÍ se controla la velocidad */
+        }
+
+        /* Al hacer hover en el ÍTEM, el semicírculo regresa a 0 grados */
+        .lista-item:hover .icono-contenedor::after {
+            transform: rotate(0deg);
+        }
+
+        /* El Emoji debe estar por encima de los fondos (z-index 2) */
+        .emoji {
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================================
+           CONTENEDOR DE TEXTO
+           ========================================= */
+        .texto-contenedor {
+            flex-grow: 1;
+        }
+
+        .texto-contenedor h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--color-primario);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block; /* Permite que el subrayado mida lo que mide el texto */
+            padding-bottom: 5px; /* Espacio para que se vea la onda */
+        }
+
+        .texto-contenedor p {
+            font-size: 0.95rem;
+            color: #455A64;
+            text-align: justify;
+        }
+
+        /* =========================================
+           EFECTO #24: LÍNEA DE MENÚ ONDULADA
+           (SVG en Base64 animado con @keyframes)
+           ========================================= */
+
+        /* 
+           ⚙️ INSTRUCCIÓN DIDÁCTICA: Para CAMBIAR EL COLOR o la forma de la línea ondulada, 
+           debes reemplazar la cadena de texto que empieza con "data:image/svg+xml;base64,..." 
+           en la propiedad "background-image". Puedes crear tu SVG, pasarlo por un 
+           codificador Base64 y pegarlo aquí.
+        */
+        .texto-contenedor h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0wIDUgUTI1IDAgNTAgNSBUIDEwMCA1IiBzdHJva2U9IiM0QTkwRTIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==");
+            background-repeat: repeat-x;
+            background-size: 50% 100%; /* Hace que la onda se repita para poder animarla */
+            background-position: 0 0;
+            opacity: 0;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+
+        /* Revelar y escalar la onda al hacer hover */
+        .lista-item:hover .texto-contenedor h3::after {
+            opacity: 1;
+            transform: scaleX(1);
+            /* Llama a la animación de movimiento ondulante */
+            animation: movimiento-ondula 1s linear infinite;
+        }
+
+        /* Animación que mueve el fondo horizontalmente */
+        @keyframes movimiento-ondula {
+            0% { background-position: 0 0; }
+            100% { background-position: 100% 0; }
+        }
+
+        /* =========================================
+           FOOTER (Instrucciones estríctas)
+           ========================================= */
+        .infografia-footer {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background-color: var(--color-primario);
+            border-top: 4px solid var(--color-secundario);
+            text-align: center;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .infografia-footer p {
+            color: var(--color-blanco);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .infografia-footer p:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           RESPONSIVE (Tablets y Escritorio)
+           ========================================= */
+        @media (min-width: 600px) {
+            .infografia-contenedor {
+                padding: 2.5rem;
+            }
+
+            .infografia-cabecera h1 {
+                font-size: 2.2rem;
+            }
+
+            .lista-item {
+                padding: 2rem;
+            }
+
+            .icono-contenedor {
+                width: 70px;
+                height: 70px;
+                margin-right: 2rem;
+            }
+
+            .emoji {
+                font-size: 2.2rem;
+            }
+
+            .texto-contenedor h3 {
+                font-size: 1.3rem;
+            }
+            
+            .texto-contenedor p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="infografia-contenedor">
+        <header class="infografia-cabecera">
+            <h1>Top 5 Hallazgos: Accesibilidad Digital para Docentes</h1>
+            <p>Cómo transformar la educación superior hacia un diseño inclusivo basado en el proyecto SHUFFLE.</p>
+        </header>
+
+        <ul class="lista-interactiva">
+            <!-- Ítem 1 -->
+            <li class="lista-item">
+                <div class="icono-contenedor">
+                    <span class="emoji">🔍</span>
+                </div>
+                <div class="texto-contenedor">
+                    <h3>Brecha de conocimiento y percepción de sobreesfuerzo</h3>
+                    <p>Solo el 6% de los docentes se considera experto en accesibilidad digital, mientras que un 36% reconoce tener muy pocos conocimientos. Este desconocimiento genera el principal obstáculo: el miedo a un esfuerzo adicional desproporcionado en tiempo (67%) y gestión técnica (54%), a pesar de existir una voluntad real de ayuda.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 2 -->
+            <li class="lista-item">
+                <div class="icono-contenedor">
+                    <span class="emoji">🧩</span>
+                </div>
+                <div class="texto-contenedor">
+                    <h3>El Diseño Universal para el Aprendizaje (UDL) como base</h3>
+                    <p>El estudio posiciona el modelo UDL como el marco ideal para la educación superior. En lugar de crear contenidos adaptados a posteriori para personas con discapacidad, el UDL propone diseñar los materiales y entornos digitales desde cero para que sean innatamente flexibles y útiles para el mayor número de estudiantes posible.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 3 -->
+            <li class="lista-item">
+                <div class="icono-contenedor">
+                    <span class="emoji">📋</span>
+                </div>
+                <div class="texto-contenedor">
+                    <h3>Herramientas de "bajo umbral": Listas y guías de triple estructura</h3>
+                    <p>Para vencer la resistencia docente, el proyecto SHUFFLE creó materiales que priorizan la facilidad de uso. Destacan las listas de verificación filtradas a los criterios estrictamente prácticos, acompañadas de guías que responden siempre a tres preguntas: ¿Qué significa esto?, ¿Por qué es importante? y ¿Cómo lo implemento?</p>
+                </div>
+            </li>
+
+            <!-- Ítem 4 -->
+            <li class="lista-item">
+                <div class="icono-contenedor">
+                    <span class="emoji">⚙️</span>
+                </div>
+                <div class="texto-contenedor">
+                    <h3>Integración en los flujos de trabajo habituales</h3>
+                    <p>La accesibilidad deja de ser una tarea externa para integrarse en el día a día del profesor. Los materiales se alojan en un sistema de gestión del aprendizaje (OpenMoodle) y se desarrolló un complemento (WEPAC), permitiendo revisar la accesibilidad directamente en Word, Excel o PowerPoint mientras se trabaja.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 5 -->
+            <li class="lista-item">
+                <div class="icono-contenedor">
+                    <span class="emoji">🏛️</span>
+                </div>
+                <div class="texto-contenedor">
+                    <h3>El anclaje institucional es imprescindible</h3>
+                    <p>El estudio concluye que ofrecer materiales voluntarios no es suficiente. Se requiere una integración estructural: definir responsabilidades claras entre los servicios de TI, la didáctica y la administración, e incluir la formación en accesibilidad digital de forma obligatoria, similar a los cursos de seguridad laboral.</p>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Footer con instrucciones estrictas -->
+        <footer class="infografia-footer">
+            <p>Fuente: Sensitize and Qualify University Teachers for Digital Accessibility - DOI: https://doi.org/10.1007/978-3-031-61947-2_8</p>
+            <p>Diseñado por: Sheyla Barrazueta Mendoza</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
